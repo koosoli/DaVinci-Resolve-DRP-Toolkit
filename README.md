@@ -107,6 +107,17 @@ DavinciDRP_extractor/
 
 ---
 
+## Support & Sponsorship 💖
+
+If this toolkit saved your project, rescued your work, or made your Resolve workflow smoother, please consider supporting development!
+
+* **GitHub Sponsors:** [Sponsor koosoli on GitHub](https://github.com/sponsors/koosoli)
+* **Buy Me a Coffee:** [Buy koosoli a coffee](https://buymeacoffee.com/koosoli)
+
+Every contribution helps keep this project maintained and updated. Thank you!
+
+---
+
 ## License
 
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.

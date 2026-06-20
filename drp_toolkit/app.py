@@ -53,7 +53,8 @@ class DRPToolkitApp(ctk.CTk, TkinterDnD.DnDWrapper):
         self.workspace_frame.grid_rowconfigure(0, weight=0)  # Title/Header
         self.workspace_frame.grid_rowconfigure(1, weight=1)  # Tabview
         self.workspace_frame.grid_columnconfigure(0, weight=1)
-
+        self.workspace_frame.grid_columnconfigure(1, weight=0)
+ 
         # Header Title
         self.header_label = ctk.CTkLabel(
             self.workspace_frame, 
@@ -63,9 +64,23 @@ class DRPToolkitApp(ctk.CTk, TkinterDnD.DnDWrapper):
         )
         self.header_label.grid(row=0, column=0, sticky="w", padx=5, pady=(0, 10))
 
+        # Buy Me a Coffee Button
+        self.btn_coffee = ctk.CTkButton(
+            self.workspace_frame,
+            text="☕ Buy Me a Coffee",
+            width=140,
+            height=30,
+            fg_color="#ffdd00",
+            hover_color="#ffbe00",
+            text_color="#000000",
+            font=ctk.CTkFont(family="Outfit", size=12, weight="bold"),
+            command=self._open_coffee_link
+        )
+        self.btn_coffee.grid(row=0, column=1, sticky="e", padx=5, pady=(0, 10))
+ 
         # Tabs Setup
         self.tabview = ctk.CTkTabview(self.workspace_frame)
-        self.tabview.grid(row=1, column=0, sticky="nsew")
+        self.tabview.grid(row=1, column=0, columnspan=2, sticky="nsew")
         
         self.tab_rescue = self.tabview.add("Safe-Mode Rescue")
         self.tab_diff = self.tabview.add("Project Diff")
@@ -741,6 +756,10 @@ class DRPToolkitApp(ctk.CTk, TkinterDnD.DnDWrapper):
                 self.after(0, lambda: self.entry_down_path.delete(0, "end"))
 
         threading.Thread(target=bg_downgrade, daemon=True).start()
+
+    def _open_coffee_link(self):
+        import webbrowser
+        webbrowser.open("https://buymeacoffee.com/koosoli")
 
     # ==========================================
     # Logger & Drop Callbacks
